@@ -21,6 +21,7 @@ spec:
       labels:
         app: deployment-dinesh-omniverse-viewer
     spec:
+      hostNetwork: true
       containers:
         - name: container-dinesh-kit-app
           image: dineshkrish93/dk-public-repo:kit-app-editor-1-streaming

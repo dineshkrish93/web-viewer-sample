@@ -76,8 +76,8 @@ class App extends Component<{}, AppState>{
     constructor(props: {}) {
         super(props);
         this.state = {
-            currentForm: Forms.AppOnly,
-            useWebUI: true,
+            currentForm: Forms.Stream,
+            useWebUI: false,
             streamServer: StreamConfig.stream.streamServer,
             appServer: StreamConfig.stream.appServer,
             applications: [],
@@ -105,8 +105,8 @@ class App extends Component<{}, AppState>{
     */
     private _resetState() {
         this.setState({
-            currentForm: Forms.AppOnly,
-            useWebUI: true,
+            currentForm: Forms.Stream,
+            useWebUI: false,
             streamServer: StreamConfig.stream.streamServer,
             appServer: StreamConfig.stream.appServer,
             applications: [],

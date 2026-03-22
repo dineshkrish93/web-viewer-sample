@@ -1,0 +1,23 @@
+services:
+  kit-app:
+    image: kit_app_editor_1_streaming:latest
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    ports:
+      - "49100:49100"           # WebRTC signaling
+      - "8011:8011"             # Kit REST API
+      - "8111:8111"             # Kit web UI
+      - "47995-48012:47995-48012/udp"  # WebRTC media (UDP)
+      - "49000-49007:49000-49007/udp"  # WebRTC media (UDP)
+    shm_size: "4gb"
+    restart: unless-stopped
+
+  web-viewer:
+    image: web-viewer-sample:latest
+    ports:
+      - "8080:80"
+    depends_on:
+      - kit-app
+    restart: unless-stopped

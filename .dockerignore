@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.git
+.gitignore
+.eslintrc.cjs
+.pretierrc
+readme-assets
+*.md
+CHANGELOG.md
+SECURITY.md
+LICENSE
+PRODUCT_TERMS_OMNIVERSE
