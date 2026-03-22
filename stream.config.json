@@ -15,8 +15,8 @@
     },
     "local": {
         "$comment": "Required props if source is set to 'local'.",
-        "server": "127.0.0.1",
-        "signalingPort": 49100,
+        "server": "192.168.49.2",
+        "signalingPort": 30100,
         "mediaPort": null
     }
 }
