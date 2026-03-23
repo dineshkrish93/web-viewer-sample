@@ -22,9 +22,10 @@ FROM nginx:alpine
 # Copy built assets
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Optional: copy a custom nginx config if needed
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copy entrypoint that injects SIGNALING_PORT at runtime
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["/entrypoint.sh"]
